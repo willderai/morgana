@@ -1,0 +1,9 @@
+node_modules/
+.eve
+.env*
+!.env.example
+.vercel/
+.output
+__pycache__/
+*.pyc
+.DS_Store

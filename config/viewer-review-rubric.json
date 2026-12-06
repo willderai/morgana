@@ -1,0 +1,157 @@
+{
+  "version": 7,
+  "purpose": "Reusable viewer review of every bounded creative version; complements existing factual and technical gates.",
+  "evidenceContract": {
+    "required": [
+      "exportSha256",
+      "variant",
+      "criterionId",
+      "timestampOrRange",
+      "observations",
+      "interpretation",
+      "verdict",
+      "targetedNextChange"
+    ],
+    "verdicts": [
+      "satisfied",
+      "gap",
+      "not-established"
+    ],
+    "scoreOptional": {
+      "range": [
+        1,
+        5
+      ],
+      "requires": "Anchored explanation; score alone cannot pass a cut."
+    },
+    "observationRule": "Describe what actual exported playback shows or what actual listening reveals. Mark still/model sampling limits explicitly.",
+    "inferenceRule": "Viewer intention, emotion and sharing are interpretations or hypotheses, never measured outcomes without audience evidence."
+  },
+  "criteria": [
+    {
+      "id": "use-intent",
+      "name": "Purchase or use intent",
+      "observableChecks": [
+        "Show a specific audience problem and supported benefit.",
+        "Give a viewer an understandable reason to try the product."
+      ],
+      "epistemicLimit": "Observed promise clarity may support inferred intent; no conversion claim."
+    },
+    {
+      "id": "positioning",
+      "name": "Points of parity and difference",
+      "observableChecks": [
+        "Make the product category and expected baseline capability clear.",
+        "Show supported distinctions through actual evidence or labeled concepts."
+      ],
+      "epistemicLimit": "Do not claim exclusivity or superiority without comparative evidence."
+    },
+    {
+      "id": "emotion",
+      "name": "Emotional arc",
+      "observableChecks": [
+        "Identify opening curiosity/tension, development and payoff with timecodes.",
+        "Check whether voice, music and motion support the same intended feeling."
+      ],
+      "epistemicLimit": "Intended emotion and reviewer response are interpretations, not universal audience results."
+    },
+    {
+      "id": "craft",
+      "name": "Apple / Anthropic craft aspiration",
+      "observableChecks": [
+        "Inspect hierarchy, pacing, result holds, motivated transitions and sonic restraint.",
+        "Identify repetition, arbitrary motion, generic effects or distracting artifacts."
+      ],
+      "epistemicLimit": "Reference aspiration is a creative standard, not affiliation, equivalence or a taste certificate."
+    },
+    {
+      "id": "brand-voice",
+      "name": "Brand voice",
+      "observableChecks": [
+        "Check actual brand fonts, palette, language and tone against accepted research.",
+        "Identify mismatches between copy, motion and audio character."
+      ],
+      "epistemicLimit": "Separate observed brand tokens from inferred personality."
+    },
+    {
+      "id": "cta",
+      "name": "Call to action",
+      "observableChecks": [
+        "Check a legible actionable CTA and destination with sufficient hold.",
+        "Check the CTA follows the demonstrated promise and avoids unsupported offers."
+      ],
+      "epistemicLimit": "CTA clarity does not establish a click or purchase outcome."
+    },
+    {
+      "id": "share-potential",
+      "name": "X / YouTube share potential",
+      "observableChecks": [
+        "Inspect a comprehensible opening, standout supported moment and useful takeaway.",
+        "Check aspect-specific readability, pacing and context for the intended platform."
+      ],
+      "epistemicLimit": "Share potential is a hypothesis; never guarantee virality or engagement."
+    }
+  ],
+  "acceptance": "Technical pass is not creative pass. Record gaps with severity and owner; major gaps block creative acceptance. Use remaining authorized versions for targeted repairs, preserve rejected cuts and stop at persisted limits.",
+  "noGuarantees": [
+    "No guaranteed purchases, use, clicks, virality or platform performance.",
+    "No universal taste certificate or claim of Apple/Anthropic endorsement.",
+    "No AI-undetectability claim.",
+    "No model/still review represented as human full playback or listening."
+  ],
+  "defectValidation": {
+    "purpose": "Prevent unsupported review findings from spending another generation attempt. Editorial policy, not an automatic runtime approval.",
+    "beforeRepair": [
+      "Bind the finding to current final export hash, variant and exact timestamp.",
+      "Inspect the original-resolution export at the cited moment and the settled result; a compressed proxy alone cannot establish a persistent typo.",
+      "Distinguish intentional entry masking from persistent clipping after the reading hold begins.",
+      "Apply the latest authorized storyboard and explicit user amendment, including music-only or public-site demonstration choices.",
+      "Record supported, disputed or false-positive with evidence. Preserve the original model report; do not rewrite it into a pass."
+    ],
+    "actionRule": "Only confirmed defects with a concrete owner, targeted change, measurable acceptance and remaining persisted allowance can trigger a repair. Taste uncertainty becomes a review note; repeated unsupported findings do not trigger paid regeneration.",
+    "audioRule": "Muted playback, waveform/level measurements and model-derived audio assessment are separate evidence; none may be described as human listening."
+  },
+  "fundamentalsBeforeFullRender": {
+    "purpose": "Creative authoring policy, not a claim of automated perceptual validation.",
+    "questions": [
+      "Who is the viewer and what frustrating situation do they recognize?",
+      "What specific before/action/after can they follow on screen?",
+      "What useful outcome makes the transformation worth caring about?",
+      "How does the product enable that outcome while preserving human direction?",
+      "What invitation follows naturally from the payoff?"
+    ],
+    "test": "Review a short opening animatic before a full promotional render. Review focal action separately from explanatory footers and then review the composite with audio. Preserve concept, factual and technical verdicts separately.",
+    "majorDefects": [
+      "A sequence of feature names without a causal story.",
+      "A generic ornament stands for different people, agents and context without stable identity.",
+      "A meaningful state change is too small to see and can be understood only from explanatory copy.",
+      "An extended cut repeats the same composition rather than developing the story.",
+      "The main sonic release lands on an arbitrary label instead of the understood payoff."
+    ],
+    "rejectionRule": "User rejection supersedes internal creative acceptance. Retain technical and provider receipts as historical evidence; route fundamental defects to concept/script before polishing effects."
+  },
+  "viewerQuestions": {
+    "source": "The questions a cold test viewer answers about every cut before the owner sees it.",
+    "viewer": "A reviewer with no project context, memory or web access; it sees only the export (frames at 3 fps or more, full-resolution stills for text, and a loudness map of the soundtrack).",
+    "questions": [
+      "What did you learn about the product?",
+      "What problem, and what solution, does the video give off?",
+      "What impressions of the brand does the video give?",
+      "Are there any moments that feel AI-generated or 'off'? Give the timestamp, what is off, and minor / noticeable / distracting.",
+      "Would you click the call to action? Why or why not, and what one change would make it clearer?"
+    ],
+    "compareWith": "docs/film-direction.md §2 acceptance list: every goal is marked pass, partial or fail with the viewer's own words as evidence."
+  },
+  "reviewLoopBeforeOwner": {
+    "source": "Loop with reviewers before a person sees a cut, so basic mistakes are caught first.",
+    "steps": [
+      "Render the full cut and master it.",
+      "Run, independently and in parallel: the cold viewer (viewerQuestions, no context) and a critic (applying the storyboard and film-direction checklist), plus polish-check composition and the numeric checks.",
+      "Merge the findings into one timecoded defect list with owners and severity (critical / major / minor). The orchestrator checks every claimed defect against the actual frames before routing it.",
+      "The owning builders fix their defects; the art director re-gates the changed shots.",
+      "Re-render and repeat with fresh reviewers, never ones that saw the previous round."
+    ],
+    "stop": "Stop when no critical or major defect remains and every film-direction §2 goal passes in the cold viewer's own words, or after 3 rounds. Then show the owner the cut with the loop log: what each round found and fixed, and what remains.",
+    "neverSkip": "Never show the owner a cut that has not been through at least one full round."
+  }
+}

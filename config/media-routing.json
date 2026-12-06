@@ -1,0 +1,46 @@
+{
+  "status": "implemented-local-adapters-live-access-unverified",
+  "understanding": {
+    "provider": "google",
+    "model": "gemini-3.8-flash",
+    "escalation": "gemini-3.1-pro-preview"
+  },
+  "image": {
+    "provider": "google",
+    "model": "gemini-nano-banana-2.1",
+    "escalation": "gemini-3-pro-image"
+  },
+  "video": {
+    "provider": "runway",
+    "model": "seedance2_5",
+    "purpose": "conceptual generated footage",
+    "alternativeProvider": "byteplus",
+    "alternativeModel": "resolve from account catalog before use"
+  },
+  "voice": {
+    "provider": "elevenlabs",
+    "model": "eleven_multilingual_v2",
+    "expressiveAlternative": "eleven_v4"
+  },
+  "music": {
+    "provider": "elevenlabs",
+    "model": "music_v2_5",
+    "instrumental": true
+  },
+  "alignment": {
+    "provider": "elevenlabs",
+    "operation": "forced-alignment"
+  },
+  "assembly": {
+    "engine": "remotion"
+  },
+  "technicalQa": {
+    "engine": "ffmpeg/ffprobe"
+  },
+  "browser": {
+    "provider": "browserless",
+    "controller": "playwright",
+    "transport": "CDP",
+    "purpose": "rendered-site extraction, screenshots and replayable product capture"
+  }
+}

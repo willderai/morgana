@@ -1,0 +1,24 @@
+{
+  "source": "Verified official website bytes and local Willder public assets",
+  "policy": "No geometry, color, aspect-ratio or path modification",
+  "assets": [
+    {
+      "filename": "logo_full_light.svg",
+      "sourceUrl": "https://example.com/logo_full_light.svg",
+      "sha256": "2635fa7b5682b80cf40e36290b0a90fd514c78cd89b688c80364a049f7455b04",
+      "usage": "full wordmark for light background"
+    },
+    {
+      "filename": "logo_full_dark.svg",
+      "sourceUrl": "https://example.com/logo_full_dark.svg",
+      "sha256": "1891758797f8f23049d89c50ea84f03d90f6d148b217013ad772f2437582c65d",
+      "usage": "full wordmark for dark background"
+    },
+    {
+      "filename": "logo.svg",
+      "sourceUrl": "https://example.com/logo.svg",
+      "sha256": "e41cb35d45ac0230c865773ee3e2b8c2b778618b13eea14858a3462e5982d036",
+      "usage": "official mark, unchanged"
+    }
+  ]
+}

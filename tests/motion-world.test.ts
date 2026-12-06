@@ -1,0 +1,12 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';
+import {worldState,projectPoint} from '../video/motion-world-math.js';
+test('knowledge continuity survives every former scene boundary without camera or object reset',()=>{for(const t of [5,6,11,12,17,18,23,24]){const before=worldState(t-.001),after=worldState(t+.001);assert.ok(Math.abs(after.object.x-before.object.x)<.002);assert.ok(Math.abs(after.camera.x-before.camera.x)<.003);assert.ok(Math.abs(after.camera.zoom-before.camera.zoom)<.002);assert.ok(Math.abs(after.delivered.x-before.delivered.x)<.003);}});
+test('delivered knowledge persists while a new request reaches but never crosses closed gate',()=>{for(let t=18;t<=30;t+=.1){const s=worldState(t);assert.ok(Math.abs(s.delivered.x-1.55)<1e-9);assert.equal(s.delivered.visible,1);assert.ok(s.newRequest.x<=s.gate.x);assert.ok(s.delivered.x>s.gate.x);}assert.ok(Math.abs(worldState(23).newRequest.x+.40-worldState(23).gate.x)<1e-9);});
+test('projection remains finite and subject stays inside safe frame during assembly/save on both variants',()=>{for(const [w,h] of [[1280,720],[720,1280]])for(let t=0;t<=11;t+=.1){const s=worldState(t),p=projectPoint(s.object,s.camera,w,h);assert.ok(Number.isFinite(p.x)&&Number.isFinite(p.y));assert.ok(p.x>w*.15&&p.x<w*.85);assert.ok(p.y>h*.15&&p.y<h*.8);}});
+
+test('gate begins closing only at aligned revocation while delivered object already exists',()=>{
+ const trigger=20.27;assert.equal(worldState(trigger-.001,trigger).gate.closed,0);assert.ok(worldState(trigger+.1,trigger).gate.closed>0);assert.equal(worldState(trigger+.36,trigger).gate.closed,1);
+ assert.equal(worldState(17,trigger).delivered.visible,1);assert.ok(worldState(23,trigger).newRequest.x+.37<worldState(23,trigger).gate.x);
+});
+
+test('retrieval camera contains both complete portals and delivered copy in both variants',()=>{for(const [w,h] of [[1280,720],[720,1280]])for(let t=12;t<=24;t+=.1){const s=worldState(t);for(const x of [-1.27,2.17]){const p=projectPoint({x,y:.08,z:.45},s.camera,w,h);assert.ok(p.x>=w*.05&&p.x<=w*.95,`portal x=${p.x} at ${t} in ${w}`);}const deliveredRight=projectPoint({x:s.delivered.x+.37,y:.08,z:.25},s.camera,w,h);assert.ok(deliveredRight.x<w*.95);const label=projectPoint({x:1.55,y:.98,z:.45},s.camera,w,h);assert.ok(label.y<h*.80);const halfLabel=Math.max(15,w*(h>w?.027:.015))*20*.58/2;assert.ok(label.x-halfLabel>w*.05&&label.x+halfLabel<w*.95);}});

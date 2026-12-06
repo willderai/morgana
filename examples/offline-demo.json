@@ -1,0 +1,20 @@
+{
+  "productUrl": "https://example.com",
+  "goal": "Verify the four-stage pipeline with clearly labeled fixture content",
+  "videoType": "demo",
+  "durationSeconds": 6,
+  "fps": 30,
+  "variants": [
+    {
+      "width": 640,
+      "height": 360
+    },
+    {
+      "width": 360,
+      "height": 640
+    }
+  ],
+  "language": "en",
+  "maxProductionSpendUsd": 0,
+  "mode": "offline"
+}

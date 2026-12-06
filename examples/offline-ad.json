@@ -1,0 +1,13 @@
+{
+  "productUrl": "https://example.com",
+  "goal": "Validate an ad-shaped fixture with portrait and landscape exports",
+  "videoType": "ad",
+  "durationSeconds": 8,
+  "fps": 24,
+  "variants": [
+    {"width": 960, "height": 540},
+    {"width": 540, "height": 960}
+  ],
+  "maxProductionSpendUsd": 0,
+  "mode": "offline"
+}

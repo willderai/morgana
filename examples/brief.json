@@ -1,0 +1,22 @@
+{
+  "productUrl": "https://example.com",
+  "access": "public-marketing-site-only",
+  "goal": "Explain one verified product outcome",
+  "audience": "To be inferred and labeled as a hypothesis",
+  "videoType": "demo",
+  "durationSeconds": 30,
+  "variants": [
+    {
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "width": 1080,
+      "height": 1920
+    }
+  ],
+  "language": "en",
+  "cta": "To be verified from the product site",
+  "maxProductionSpendUsd": 0,
+  "mode": "planning-only"
+}

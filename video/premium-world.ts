@@ -1,0 +1,46 @@
+import React from 'react';
+import {FeatureConnectorIcon} from './feature-icons.js';
+
+const h=React.createElement;
+const clamp=(n:number)=>Math.max(0,Math.min(1,n));
+const ease=(n:number)=>{const p=clamp(n);return p*p*(3-2*p);};
+const mix=(a:number,b:number,p:number)=>a+(b-a)*p;
+const phase=(t:number,a:number,b:number)=>ease((t-a)/(b-a));
+type V={x:number;y:number;z:number};
+type Palette={ink:string;forest:string;ice:string;sunset:string;marble:string};
+export type PremiumWorldProps={version?:3|4|5;revision?:3|4|5;beatId:string;localTime:number;time:number;portrait:boolean;width:number;height:number;palette:Palette};
+/** A shared physical context token, retained copies and an access shutter. Concept illustration, not application UI. */
+export function PremiumWorld({time:t,portrait,width:w,height:hh,palette:P}:PremiumWorldProps){
+ const unit=Math.min(w,hh)/720,spread=portrait?.78:1.22;
+ // Camera targets interpolate on the global clock, never reset at a chapter cut.
+ const poses=[{t:0,yaw:-.48,pitch:.18,zoom:1.12,x:-.25,y:0},{t:6,yaw:-.25,pitch:.12,zoom:.94,x:0,y:0},{t:12,yaw:.36,pitch:.22,zoom:1.20,x:0,y:0},{t:18,yaw:.62,pitch:.24,zoom:1.08,x:0,y:0},{t:26,yaw:.22,pitch:.14,zoom:.90,x:0,y:0},{t:35,yaw:-.18,pitch:.17,zoom:1.04,x:.1,y:0},{t:43,yaw:.18,pitch:.22,zoom:1.06,x:0,y:0},{t:51,yaw:.52,pitch:.22,zoom:.94,x:0,y:0},{t:60,yaw:.28,pitch:.20,zoom:.68,x:0,y:.12}];
+ const next=poses.findIndex(p=>p.t>t),i=next<0?poses.length-2:Math.max(0,next-1),a=poses[i],b=poses[i+1],p=ease((t-a.t)/(b.t-a.t));
+ const camera={yaw:mix(a.yaw,b.yaw,p),pitch:mix(a.pitch,b.pitch,p),zoom:mix(a.zoom,b.zoom,p),x:mix(a.x,b.x,p),y:mix(a.y,b.y,p)};
+ const project=({x,y,z}:V)=>{x-=camera.x;y-=camera.y;const xx=x*Math.cos(camera.yaw)-z*Math.sin(camera.yaw),zz=x*Math.sin(camera.yaw)+z*Math.cos(camera.yaw),yy=y*Math.cos(camera.pitch)-zz*Math.sin(camera.pitch),depth=zz*Math.cos(camera.pitch)+y*Math.sin(camera.pitch),f=5.5/(5.5+depth),scale=(portrait?w*.27:hh*.30)*camera.zoom;return {x:w*.5+xx*scale*f,y:hh*.56+yy*scale*f,scale:scale*f,depth};};
+ const point=(x:number,y:number,z:number)=>project({x,y,z});
+ const poly=(vertices:number[][])=>vertices.map(([x,y,z])=>{const q=point(x,y,z);return `${q.x},${q.y}`;}).join(' ');
+ const edge=(a:V,b:V,color=P.ice,opacity=.35)=>{const x=project(a),y=project(b);return h('path',{d:`M${x.x},${x.y}L${y.x},${y.y}`,stroke:color,strokeWidth:1.1*unit,opacity,fill:'none'});};
+ function block(key:string,x:number,y:number,z:number,sx:number,sy:number,sz:number,color:string,accent=false){
+  const v=[[x-sx/2,y-sy/2,z-sz/2],[x+sx/2,y-sy/2,z-sz/2],[x+sx/2,y+sy/2,z-sz/2],[x-sx/2,y+sy/2,z-sz/2],[x-sx/2,y-sy/2,z+sz/2],[x+sx/2,y-sy/2,z+sz/2],[x+sx/2,y+sy/2,z+sz/2],[x-sx/2,y+sy/2,z+sz/2]];
+  return h('g',{key},h('polygon',{points:poly([v[4],v[5],v[6],v[7]]),fill:P.ink,stroke:P.forest,strokeWidth:unit}),h('polygon',{points:poly([v[1],v[5],v[6],v[2]]),fill:P.forest,stroke:accent?P.sunset:P.ice,strokeWidth:unit,opacity:.95}),h('polygon',{points:poly([v[0],v[1],v[5],v[4]]),fill:accent?P.sunset:P.ice,stroke:P.ice,strokeWidth:unit,opacity:.88}),h('polygon',{points:poly([v[0],v[1],v[2],v[3]]),fill:color,stroke:accent?P.sunset:P.ice,strokeWidth:1.15*unit}),edge({x:x-sx/2+.03,y:y-sy/2+.03,z:z-sz/2-.001},{x:x+sx/2-.03,y:y-sy/2+.03,z:z-sz/2-.001},P.marble,.6));
+ }
+ const label=(words:string,x:number,y:number,z:number,color=P.marble,size=18)=>{const q=point(x,y,z);return h('text',{x:q.x,y:Math.max(hh*.34,Math.min(hh*.77,q.y)),textAnchor:'middle',fontFamily:'CrewManrope, sans-serif',fontSize:size*unit,fontWeight:600,fill:color},words);};
+ const token=(key:string,x:number,y:number,z:number,size=.16,color=P.sunset)=>block(key,x,y,z,size,size,.10,color,true);
+ const agent=(key:string,x:number,y:number,z:number,ordinal:number)=>h('g',{key},block(key+'body',x,y,z,.58,.72,.22,'url(#premium-plate)'),block(key+'crown',x,y-.36,z-.02,.60,.045,.26,P.ice),label(`Agent ${ordinal}`,x,y+.56,z,P.ice,18));
+ const two=phase(t,1.8,4),memory=phase(t,5.6,8),showShared=phase(t,16.8,19),deliver=phase(t,21,24),gateReveal=phase(t,25.5,28),close=phase(t,32.4,34),handoff=phase(t,43,46),payoff=phase(t,51,57);
+ const left={x:-spread,y:.28,z:.25},right={x:spread,y:.28,z:.35};
+ // The memory spine is a materially continuous stack. Knowledge layers assemble once and persist.
+ const spineY=mix(.10,.24,payoff),spineScale=mix(1,.72,payoff)*(1+1.10*phase(t,11,13)*(1-phase(t,17,19))),spine=memory>0?h('g',{opacity:memory},...Array.from({length:7},(_,j)=>{const assemble=phase(t,6+j*.14,8.2+j*.08),offset=(1-assemble)*(j%2?-1:1)*1.3;return block('memory'+j,offset,spineY+(j-3)*.095*spineScale,.0,.62*spineScale,.065*spineScale,.62*spineScale,'url(#premium-plate)',j===3);}),block('memory-cap',0,spineY-.40*spineScale,.0,.64*spineScale,.045,.64*spineScale,P.ice),token('retained-context',0,spineY-.10,-.34,.20*spineScale)):null;
+ const arrival=t<6?h('g',null,agent('first',left.x,left.y,left.z,1),h('g',{opacity:two},agent('second',right.x,right.y,right.z,2)),...Array.from({length:3},(_,j)=>{const reset=phase(t,6.2+j*.6,7.8+j*.6),x=mix(left.x,right.x,phase(t,2.6,5.5)),y=mix(-.55,.02,phase(t,j*.35,1.5+j*.35))+reset*.55;return h('g',{key:j,opacity:1-reset},token('fragment'+j,x+(j-1)*.23,y,-.30,.16));}),t>6?label('Context rebuilt. Again.',0,1.12,0,P.sunset,20):null):null;
+ const recipients=t>=18?h('g',null,h('g',{opacity:showShared*(1-payoff*.55)},agent('connected-first',left.x,left.y,left.z,1),agent('connected-second',right.x,right.y,right.z,2)),...[-1,1].map((side,j)=>{const target=side*spread;const progress=phase(t,19+j*.4,22+j*.4);return h('g',{key:j},edge({x:0,y:spineY,z:0},{x:target,y:.28,z:.35},j===0?P.ice:P.sunset,.26),token('delivered'+j,mix(0,target,progress),mix(spineY,.17,progress),-.06,.17,P.ice));})):null;
+ const routing=t>=6&&t<12?h('g',null,agent('routed-agent',spread,.28,.35,2),...Array.from({length:3},(_,j)=>{const progress=phase(t,6.4+j*.3,8.8+j*.3);return token('routed-context'+j,mix(-.9,spread,progress),mix(-.55+j*.18,.16+j*.15,progress),-.16,.13,j===1?P.sunset:P.ice);}),label('Relevant context. At the start.',0,1.12,0,P.ice,portrait?17:20)):null;
+ const correctness=t>=12&&t<18?h('g',null,block('old-revision',-spread,-.25,.1,.45,.55,.10,P.forest),block('new-revision',spread,-.25,.1,.45,.55,.10,'url(#premium-plate)'),token('revision-notice',mix(-spread,spread,phase(t,13.2,15.5)),-.63,-.18,.14),label('Changed context. A visible revision.',0,1.18,0,P.sunset,portrait?16:20)):null;
+ const coordination=t>=35&&t<43?h('g',null,block('handoff-note',mix(-spread,spread,phase(t,35.6,39.1)),-.40,-.20,.48,.32,.06,'url(#premium-plate)'),token('next-call-change',mix(0,spread,phase(t,39.4,41.4)),.20,-.12,.15),label(t<39.4?'Task note → handoff':'Next call receives the change',0,1.15,0,P.ice,portrait?17:20)):null;
+ const sourceNames=['GitHub','Google Drive','Slack','Figma','PostHog'];
+ const sources=t>=18&&t<26?h('g',null,...sourceNames.map((name,j)=>{const x=(j-2)*(portrait?.38:.49),y=-.63,z=.30,q=point(x,y,z),into=phase(t,18.5+j*.14,20+j*.14);return h('g',{key:name},h(FeatureConnectorIcon,{name,x:q.x,y:q.y,size:46*unit,palette:P}),edge({x,y:y+.12,z},{x:0,y:spineY-.4,z:0},P.ice,.18),token('source-'+j,mix(x,0,into),mix(y+.15,spineY-.35,into),mix(z,0,into),.09,P.ice));})):null;
+ const gateX=portrait?.35:.50,gateY=.26,gateZ=-.30,opening=mix(.42,.055,close);
+ const gate=t>=26&&t<35?h('g',{opacity:gateReveal},block('gate-top',gateX,gateY-.49,gateZ,.12,.14,.55,P.forest),block('gate-base',gateX,gateY+.49,gateZ,.12,.14,.55,P.forest),block('gate-back',gateX,gateY,gateZ+.28,.12,.92,.06,P.forest),block('shutter-top',gateX,gateY-(opening+.48)/2,gateZ,.12,.48-opening,.50,P.sunset,true),block('shutter-bottom',gateX,gateY+(opening+.48)/2,gateZ,.12,.48-opening,.50,P.sunset,true),token('request-allowed',t<31.6?mix(-.38,spread,phase(t,26.5,29)):mix(-.38,gateX-.20,phase(t,32,34)),gateY,gateZ,.12,P.ice),token('request-refused',mix(-.55,gateX-.22,phase(t,29.2,30.3)),gateY+.68,gateZ,.12,P.sunset),t<31.6?label('Granted / refused',0,1.15,0,P.ice,20):label('Next read stops. Delivered context stays.',0,1.18,0,P.ice,portrait?16:20)):null;
+ const receipt=t>=43&&t<51?h('g',null,block('receipt',-.65,.79,-.25,1.16,.27,.045,P.forest),label('ALLOWED / REFUSED · recorded',-.65,.82,-.29,P.sunset,portrait?11:14)):null;
+ const revision=t>=43&&t<51?h('g',null,block('revision-before',-.36,-.62,-.10,.40,.31,.07,P.forest),block('revision-after',.38,-.62,-.10,.40,.31,.07,'url(#premium-plate)'),edge({x:-.12,y:-.62,z:-.10},{x:.12,y:-.62,z:-.10},P.sunset,.8),token('revision-transfer',mix(-.36,.38,handoff),-.62,-.17,.12),label('Shared context. Traceable change.',0,1.16,0,P.ice,portrait?17:20)):null;
+ return h('div',{style:{position:'absolute',inset:0,background:P.ink}},h('div',{style:{position:'absolute',inset:0,background:`radial-gradient(ellipse at ${mix(22,74,phase(t,12,43))}% ${mix(48,62,payoff)}%,${P.forest},${P.ink} 73%)`}}),h('svg',{width:w,height:hh,style:{position:'absolute',inset:0}},h('defs',null,h('linearGradient',{id:'premium-plate',x1:'0%',y1:'0%',x2:'100%',y2:'100%'},h('stop',{offset:'0%',stopColor:P.forest}),h('stop',{offset:'40%',stopColor:P.ink}),h('stop',{offset:'100%',stopColor:P.forest}))),arrival,spine,routing,correctness,sources,recipients,gate,coordination,receipt,revision));
+}

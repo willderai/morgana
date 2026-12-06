@@ -1,0 +1,53 @@
+{
+  "name": "morgana",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "eve build",
+    "dev": "eve dev",
+    "start": "eve start",
+    "typecheck": "tsc --noEmit",
+    "crew": "node --env-file-if-exists=.env --import tsx scripts/crew.ts",
+    "test": "tsx --test tests/*.test.ts",
+    "demo": "node --env-file-if-exists=.env --import tsx scripts/crew.ts run examples/offline-demo.json"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1148.0",
+    "@openrouter/ai-sdk-provider": "3.1.0",
+    "@remotion/bundler": "^4.0.534",
+    "@remotion/gsap": "4.0.534",
+    "@remotion/layout-utils": "4.0.534",
+    "@remotion/motion-blur": "4.0.534",
+    "@remotion/noise": "4.0.534",
+    "@remotion/paths": "4.0.534",
+    "@remotion/renderer": "^4.0.534",
+    "@remotion/rough-notation": "4.0.534",
+    "@vercel/connect": "1.0.0",
+    "ai": "7.0.58",
+    "eve": "0.47.3",
+    "gsap": "3.15.0",
+    "playwright-core": "^1.64.0",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "remotion": "^4.0.534",
+    "three": "0.186.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "24.x",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "0.186.0",
+    "tsx": "^4.23.15",
+    "typescript": "7.0.2"
+  },
+  "engines": {
+    "node": "24.x"
+  },
+  "overrides": {
+    "eve": {
+      "undici": "^8.10.2"
+    }
+  }
+}

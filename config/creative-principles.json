@@ -1,0 +1,337 @@
+{
+  "version": 3,
+  "kind": "creative-authoring-policy",
+  "scope": {
+    "durationSecondsRange": [
+      60,
+      90
+    ],
+    "sceneCount": "set by storyboard",
+    "formats": [
+      "16:9",
+      "9:16"
+    ],
+    "filmTypes": [
+      "explainer",
+      "music-only promotional",
+      "hype"
+    ],
+    "legacyBriefs": "Explicit shorter briefs remain valid; no implicit duration rewrite."
+  },
+  "epistemicRules": {
+    "observed": "Describe only what approved reference or product evidence visibly/audibly shows, with source ID and timestamp.",
+    "inferred": "Label proposed attention, suspense, comprehension or emotional effects as creative hypotheses.",
+    "unknown": "Do not infer audience response, conversion uplift, successful logged-in workflows or media rights from a public marketing capture.",
+    "evaluation": "Creative rubric is editable editorial policy, not validated behavioral science or an automatic runtime gate."
+  },
+  "referenceLedger": {
+    "maximumReferences": 3,
+    "maximumBeatsPerReference": 5,
+    "requiredFields": [
+      "id",
+      "urlOrLocalHash",
+      "rightsOrAccessStatus",
+      "observedTimeRange",
+      "observedTechnique",
+      "inferredPurpose",
+      "adaptation",
+      "differenceFromProductEvidence"
+    ],
+    "rules": [
+      "Use only approved references; never import their claims into product evidence.",
+      "Extract timing, hierarchy, cause/effect and sound relationships rather than copying branding or uploading full videos.",
+      "Keep bounded notes and selected frames; references are not a full-video dataset."
+    ]
+  },
+  "requirements": [
+    {
+      "id": "opening",
+      "owner": "script",
+      "check": "A specific viewer tension or product promise is visible or audible by 3 seconds."
+    },
+    {
+      "id": "proof",
+      "owner": "assets",
+      "check": "Use source-supported moving mechanisms and label concepts. Explainers may use actual public-site captures with provenance."
+    },
+    {
+      "id": "continuity",
+      "owner": "script",
+      "check": "Saving knowledge causes reusable shared memory; a compatible tool retrieves it; access control governs future reads. Delivered information is not visually erased by revocation."
+    },
+    {
+      "id": "hold",
+      "owner": "editing",
+      "check": "Readable holds follow docs/film-direction.md §3: kinetic fragments and single held lines or focal proofs have different minimums there. Actual aspect-ratio playback determines readability, not the timeline declaration."
+    },
+    {
+      "id": "transition",
+      "owner": "script",
+      "check": "Foreground material must cover or transform outgoing content and reveal changed incoming content; wallpaper is insufficient."
+    },
+    {
+      "id": "caption",
+      "owner": "editing",
+      "check": "Captions remain entirely inside safe bounds and separate from focal proof in both formats. Phrase timing follows accepted narration alignment."
+    },
+    {
+      "id": "audio",
+      "owner": "editing",
+      "check": "Sound cues have explicit starts, ends and intent; suspense rises toward proof/payoff without masking speech. Full listening is required to approve clarity and mix."
+    },
+    {
+      "id": "coverage",
+      "owner": "research",
+      "check": "Every factual visible/audible claim cites current product evidence; unobserved actions and conceptual overlays are labelled. Sampled stills cannot certify motion, sound or full source coverage."
+    }
+  ],
+  "shotGrammar": {
+    "storage": "Until a typed schema is implemented, serialize this concise shot plan inside each scene visualDescription. It is authored intent, not executable animation commands.",
+    "requiredFields": [
+      "sceneStartSeconds",
+      "sceneEndSeconds",
+      "claimIds",
+      "sourceIds",
+      "referenceIds",
+      "evidenceMode",
+      "focalAction",
+      "beats",
+      "reviewAcceptance"
+    ],
+    "beatFields": [
+      "startSeconds",
+      "endSeconds",
+      "focus",
+      "action",
+      "cause",
+      "effect",
+      "transitionPurpose",
+      "soundCue",
+      "readableHoldSeconds"
+    ],
+    "evidenceModes": [
+      "observed-capture",
+      "first-party-description",
+      "conceptual-illustration"
+    ],
+    "constraints": [
+      "Beat times are scene-relative, ordered, non-overlapping and within scene duration.",
+      "Use 2–4 beats per scene; one primary focus per beat.",
+      "Specify caption-safe treatment and portrait crop separately when proof framing differs.",
+      "Do not promise a target or state missing from the capture.",
+      "Generated footage conveys atmosphere; it is never fabricated product UI."
+    ]
+  },
+  "rubric": {
+    "scale": {
+      "0": "absent or contradictory",
+      "1": "partial or unreadable",
+      "2": "clear and supported"
+    },
+    "dimensions": [
+      "message clarity",
+      "causal comprehension",
+      "product-proof readability",
+      "purposeful motion and transitions",
+      "brand fidelity",
+      "voice and sound clarity",
+      "payoff and CTA"
+    ],
+    "acceptance": {
+      "minimumPerDimension": 2,
+      "criticalOrMajorDefects": 0,
+      "requiredReview": [
+        "research factual check",
+        "script creative check",
+        "editing technical and playback/listening check"
+      ]
+    },
+    "limits": "A passing rubric is editorial acceptance, not evidence of conversion lift."
+  },
+  "revisionLoop": {
+    "steps": [
+      "Review actual export against reference observations and rubric.",
+      "Return timecoded defect, variant, owner, targeted repair and measurable acceptance.",
+      "Check saved attempt/time/spend allowance before repair and fresh review.",
+      "Preserve rejected version; reuse accepted media for layout/timing repairs.",
+      "Review repaired version; stop on pass, repeated unchanged blocking defect or exhausted allowance."
+    ],
+    "handoff": "projectId, artifact references, at most five blocking defects and next owner; full artifacts stay in storage.",
+    "defaultFinalCutRounds": 2
+  },
+  "formatProfiles": {
+    "explainer": {
+      "voice": "narrated",
+      "purpose": "Explain six supported mechanisms with actual-site evidence and readable causal concepts."
+    },
+    "promotional": {
+      "voice": "music-only when requested",
+      "purpose": "One connected product journey, classical music, sparse authored titles, no speech captions."
+    },
+    "hype": {
+      "voice": "narrated unless brief overrides",
+      "purpose": "Original Brazilian phonk with anticipation, quiet pause, fast reveal, breath and final surge."
+    }
+  },
+  "foregroundAcceptance": {
+    "requiredEvidence": [
+      "Actual export before/during/after each material transition",
+      "A changed focal state after the transition",
+      "Both-format readable hold after complete reveal"
+    ],
+    "readingHoldSeconds": "At least max(1.5, focal words / 3), confirmed on playback",
+    "notSufficient": [
+      "Material video playing behind an unchanged diagram",
+      "Static chapter screenshots",
+      "Timeline declarations without rendered evidence"
+    ],
+    "materialLimit": "Authored masks using material textures must not be described as physically segmented cloth or water unless verified."
+  },
+  "brandMotionDirection": {
+    "authorizedAt": "2026-10-10",
+    "userDirection": "Design should resemble the brand without reproducing the literal SaaS UI; target the reference craft with Willder personality; loop back and forth.",
+    "referenceBalance": "80% reference grammar /20% original brand is creative direction, not a measurable quality score.",
+    "visualVocabulary": [
+      "oversized kinetic brand typography",
+      "persistent sculptural context object",
+      "purposeful macro/wide changes",
+      "object choreography that creates the next composition",
+      "foreground occlusion or motivated match cuts",
+      "intentional musical anticipation, pause, impact and resolve"
+    ],
+    "reject": [
+      "dashboard reconstruction in promotional or hype cuts unless explicitly requested",
+      "repeated fixed headline above decorative moving geometry",
+      "uniform zooms or the same wipe throughout",
+      "abstract spectacle with no understandable product benefit"
+    ],
+    "proofRule": "Source-linked benefits can be expressed through unmistakably abstract motion metaphors. Genuine UI remains appropriate for a requested interface walkthrough. Never present a metaphor as an observed authenticated workflow.",
+    "loopRule": "Compare the encoded pass with actual accessible reference sequences, record a specific gap, assign one repair, and re-review the resulting video. Preserve rejected versions and all production/reviewer reservations.",
+    "styleGate": [
+      "At least three meaningfully different framing distances and compositions",
+      "Type and objects alternate as the focal subject",
+      "One persistent object undergoes understandable change",
+      "Changed result holds are readable",
+      "Score and visual impact share explicit timing"
+    ]
+  },
+  "filmDirection": {
+    "home": "docs/film-direction.md",
+    "rule": "The studio's standing defaults for promo films; read before planning; overrides older guidance here; a newer brief from the owner overrides it."
+  },
+  "composition": {
+    "home": "docs/film-direction.md",
+    "sections": [
+      "§3 Placement",
+      "§4 Compose every frame",
+      "§4 Colour-code the system",
+      "§4 Connection strings are crafted",
+      "§4 Text is made of the act's material",
+      "§5 Use one layout system",
+      "§7 Compose before you build"
+    ],
+    "rule": "The one home for frame composition: the rules are in the home doc and the measurable contract is here. Instructions and docs point here and never restate or loosen these values. A numeric pass (contrast, ink, beat grid, strobe) is not a composition pass.",
+    "visualLanguageSheet": {
+      "owner": "research (root), as part of the brand/motion bible",
+      "fields": [
+        "typeScale",
+        "layoutTemplates",
+        "elementVocabulary",
+        "contactRules",
+        "emphasisRule",
+        "motionAndMaterialPerAct"
+      ],
+      "typeScaleSizes": 3,
+      "layoutTemplates": {
+        "min": 5,
+        "max": 6
+      },
+      "notes": "Each template names its anchor points. The element vocabulary gives the node, string, card, chip and type treatments with their colour roles. The three type sizes keep the hierarchy ratios below and fall in §3's small or huge bands."
+    },
+    "storyboard": {
+      "owner": "script",
+      "rowFields": [
+        "shot",
+        "frames",
+        "purpose",
+        "focal",
+        "hierarchy",
+        "template",
+        "colourRoles",
+        "contacts",
+        "allowedOverlaps",
+        "emphasis",
+        "eyeTrace",
+        "wireframe"
+      ],
+      "notes": "One row per shot; a shot without a purpose is cut. focal is the focal element and the power point it sits on; hierarchy names the primary, secondary and tertiary elements with sizes from the sheet; template and colourRoles come from the sheet; contacts lists what must touch; emphasis is the one emphasised word; eyeTrace names the previous shot's focal point and whether the cut keeps the eye or moves it on purpose, and why; wireframe is a thumbnail path. Give focal and template per requested variant when they differ. Until the typed storyboard has a field for the row, serialize it with the shot plan in the scene's visualDescription.",
+      "approval": "The owner sees the visual language sheet and the storyboard before any build."
+    },
+    "thresholds": {
+      "unit": "px at a 1080 px shorter frame side; scale with the frame for other sizes",
+      "focalPoint": {
+        "focalElementsPerFrame": 1,
+        "maxDistanceFromPowerPointPx": 64,
+        "powerPoints": [
+          "rule-of-thirds intersections",
+          "golden-section intersections (0.382, 0.618)",
+          "true centre",
+          "the centre axis where it crosses a thirds or golden line (centred type, §3)"
+        ]
+      },
+      "hierarchy": {
+        "primaryToSecondaryMin": 2,
+        "secondaryToTertiaryMin": 1.5,
+        "primaryElementsPerFrame": 1,
+        "measure": "rendered height: type by font px, a card by its box height (its own type is its internal hierarchy), a chip by its height, a graph by its node diameter",
+        "tierBand": 0.8,
+        "tierBandMeaning": "elements at least this fraction of a tier's tallest element share its tier"
+      },
+      "eyeTrace": {
+        "maxUndeclaredTravelPx": 200,
+        "measure": "distance between the focal points either side of a cut; a longer move is declared in the row's eyeTrace with its reason"
+      },
+      "overlap": {
+        "maxUnlisted": 0,
+        "between": [
+          "type",
+          "card",
+          "logo",
+          "focal object"
+        ],
+        "span": "every frame of each element's motion, entry and exit extremes included, in every variant",
+        "neverAllowed": [
+          "type over a product card"
+        ],
+        "notes": "Allowed overlaps are the row's allowedOverlaps. A card's own UI text and a chip's own label are part of that element."
+      },
+      "contacts": {
+        "listedContactMaxGapPx": 2
+      },
+      "strings": {
+        "endpointMaxPxFromNodeEdge": 2,
+        "interiorCrossingsMax": 0,
+        "interiors": [
+          "node",
+          "card",
+          "button"
+        ]
+      },
+      "croppedType": {
+        "max": 0,
+        "croppedBy": [
+          "card",
+          "frame"
+        ]
+      },
+      "storyboardCoverage": {
+        "shotsWithoutRowMax": 0,
+        "rowsWithoutPurposeMax": 0
+      },
+      "emphasis": {
+        "emphasisedWordsPerLineMax": 1
+      }
+    },
+    "gate": "docs/quality-gates.md, Composition row: script owns storyboard completeness; editing measures every shot author's render against these thresholds and reviews it against its storyboard rows before accepting it."
+  }
+}
